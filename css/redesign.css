@@ -215,3 +215,12 @@ input[type=time][hidden],.dv-clock-clear[hidden]{display:none!important}
 @media(max-height:500px){.dv-clock-face{width:190px;margin-bottom:10px}.dv-clock-dialog{padding:12px}.dv-clock-display{margin-bottom:8px}.dv-clock-header{margin-bottom:8px}.dv-clock-tick{width:30px;height:30px;font-size:13px}.dv-clock-hand::before{width:30px;height:30px}}
 
 .dv-routine-toolbar{justify-content:flex-end}
+
+/* Reminder subsections only: add action belongs in the title row. */
+.dv-reminder-category-header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.dv-reminder-category-header h2{display:flex;align-items:center;gap:7px;flex:1;min-width:0;margin:0;font-size:18px;line-height:1.25}
+.dv-reminder-category-header h2 span:first-child{flex:none}
+.dv-reminder-category-header h2 span:last-child{min-width:0;overflow-wrap:anywhere}
+.dv-reminder-category-back{width:36px;min-width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:10px}
+.dv-reminder-category-add{flex:0 0 40px;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;margin:0 0 0 auto}
+@media(max-width:360px){.dv-reminder-category-header{gap:8px}.dv-reminder-category-header h2{font-size:16px}}

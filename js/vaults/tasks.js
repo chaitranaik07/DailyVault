@@ -73,15 +73,13 @@ window.TasksVault = {
         });
 
         let html = `
-            <div style="display:flex; align-items:center; margin-bottom:20px; gap:12px;">
-                <button class="glass-btn" onclick="TasksVault.goBackToCategories()" style="padding:8px; border-radius:8px; display:flex; align-items:center; justify-content:center;" title="Back to Categories">
+            <div class="dv-reminder-category-header">
+                <button type="button" class="glass-btn dv-reminder-category-back" onclick="TasksVault.goBackToCategories()" aria-label="Back to Categories" title="Back to Categories">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
-                <h2 style="font-size:20px; margin:0; display:flex; align-items:center; gap:8px;">
-                    <span>${categoryDetails.icon}</span> ${categoryDetails.title}
-                </h2>
+                <h2><span aria-hidden="true">${categoryDetails.icon}</span><span>${categoryDetails.title}</span></h2>
+                <button type="button" class="btn-primary dv-reminder-category-add" onclick="UI.openForm('tasks')" aria-label="Add Reminder in ${categoryDetails.title}" title="Add Reminder in ${categoryDetails.title}">${DVUI.icon('plus',22)}</button>
             </div>
-            <button class="fab" onclick="UI.openForm('tasks')" title="Add Reminder in ${categoryDetails.title}">+</button>
             <div style="position:relative; margin-bottom:16px;">
                 <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:0.4; pointer-events:none;">🔍</span>
                 <input type="text" id="vault-search-input" class="glass-input" placeholder="Search in ${categoryDetails.title}..." style="padding-left:36px;" value="${DV.e(AppState.get().searchQuery || '')}" oninput="AppState.set({searchQuery: this.value}); window.App.renderCurrentView();">
