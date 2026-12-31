@@ -1,28 +1,23 @@
 # DailyVault
 
-A personal organizer designed for notes, tasks and reminders, shopping lists, saved links, documents, memories, search, and trash recovery.
+DailyVault is a personal organizer for notes, reminders, shopping, saved links, documents, expenses, routines and private information.
 
-## Repository status
+## Web application (1.0 preview)
 
-This repository contains product documentation for an earlier offline-first DailyVault release. It does **not** currently include the application's buildable source code or APK. The version of the privacy policy included here describes that earlier offline release.
+This branch includes the static web application: HTML, CSS, JavaScript, local Firebase SDK files and images. No Android source, signing keys or server credentials are included.
 
-## Features documented for the earlier version
+- Notes, reminders, shopping and links support optional Firebase account synchronization.
+- Documents, Secure Memory, routines, expenses and walking history stay on the device/browser by default. Encrypted backups support transfer.
+- The web document scanner accepts camera or image input and creates multi-page PDFs locally.
+- Browser reminders can appear while DailyVault is open; delivery from a closed tab is not guaranteed.
+- Secret or master PINs are required for revealing secrets in the web app. Web PIN recovery is not implemented; Android biometrics and step sensors are available only in the Android app.
 
-- Notes, tasks and reminders, shopping and saved links.
-- Document and memory organization.
-- Search, trash recovery, and light/dark appearance.
-- Browser-local persistence using IndexedDB and localStorage.
+## Run locally
 
-The earlier release was described as HTML, CSS and JavaScript with Capacitor. Those details should not be treated as verified build instructions because the source code is not present here.
+Use a static HTTP server in this directory (for example, `python -m http.server 8000`) and open `http://localhost:8000`. HTTPS is needed for security-sensitive browser features in production.
 
-## Try the newer app
+## Deployment
 
-[DailyVault web app](https://daily-vault-v2.vercel.app/)
+The Vercel configuration serves this static directory with no build/install step. Use a preview deployment first. The production Firebase project remains unchanged; authorize the required domain in Firebase Authentication before testing real sign-in. Do not test a preview deployment with important real account data.
 
-The newer version is separate from the documentation snapshot and may provide optional sign-in or synchronization. Check its own privacy information before using personal data. A public APK listing and exact source repository for that version have not been verified.
-
-## Privacy
-
-[Legacy offline-release privacy policy](PRIVACY_POLICY.md)
-
-**Developer:** [Chaitra Naik](https://github.com/chaitranaik07)
+The current web privacy policy is available at [privacy.html](privacy.html). [PRIVACY_POLICY.md](PRIVACY_POLICY.md) is retained as the historical policy of the earlier offline-only release.
