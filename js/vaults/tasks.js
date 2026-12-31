@@ -442,13 +442,13 @@ window.TasksVault = {
 
     _renderTimePicker(currentVal) {
         const value=/^([01]\d|2[0-3]):[0-5]\d$/.test(currentVal)?currentVal:'';
-        return `<div class="dv-time-field"><label for="task-time">Reminder time (9 AM if blank)</label><div class="dv-time-row"><input type="time" step="60" id="task-time" class="glass-input" value="${value}"><button type="button" class="dv-text-action" onclick="TasksVault.pickTime()" aria-label="Open clock">◷</button></div></div>`;
+        return `<div class="dv-time-field"><label for="task-time">Reminder time (9 AM if blank)</label><input type="time" step="60" id="task-time" class="glass-input" value="${value}"></div>`;
     },
     async pickTime(){
         const input=document.getElementById('task-time');
         if(!input)return;
         if(DV.plugin()){try{const r=await DV.plugin().pickTime({value:input.value,dark:!document.documentElement.classList.contains('light-mode')});if(r.value&&document.getElementById('task-time')===input)input.value=r.value;return;}catch{}}
-        try{input.showPicker();}catch{input.focus();}
+        window.DVTimePicker?.open(input);
     },
 
     handleSubmit(e) {

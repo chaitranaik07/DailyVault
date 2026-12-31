@@ -173,3 +173,23 @@ label:has(> .glass-input){display:block;font-size:13px;color:var(--text-secondar
 .dv-note-writing{font-size:16px;line-height:1.65;padding:18px;flex:1;min-height:90px;overflow-y:auto;outline:none;color:var(--text-primary);overflow-wrap:anywhere}.dv-note-writing:empty::before{content:attr(data-placeholder);color:var(--text-tertiary);pointer-events:none}.dv-note-writing ul,.dv-note-writing ol{padding-left:24px}.dv-note-footer{display:flex;align-items:center;justify-content:space-between;border-top:var(--glass-border);padding:9px 16px;font-size:11px;color:var(--text-tertiary);gap:6px;flex:none}.dv-note-footer button{font-size:12px}
 .dv-pin-wrap{position:relative;display:block}.dv-pin-wrap input{padding-right:48px!important}.dv-pin-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--text-secondary);display:flex;align-items:center;justify-content:center;width:40px;height:40px}
 .dv-scan-preview{background:var(--glass-overlay);border:var(--glass-border);border-radius:14px;overflow:hidden;display:grid;place-items:center;min-height:112px;margin:10px 0}.dv-scan-preview img{display:block;max-width:100%;max-height:32vh;object-fit:contain}.dv-scan-empty{display:grid;gap:7px;text-align:center;justify-items:center;color:var(--text-secondary);padding:17px}.dv-scan-empty svg{color:var(--accent-purple)}.dv-scan-tools{display:flex;gap:5px}.dv-scan-tools button{flex:1;padding:8px 4px;font-size:12px}.dv-scan-pages{display:flex;align-items:center;gap:8px;overflow-x:auto;margin:10px 0}.dv-scan-pages strong{font-size:12px;white-space:nowrap;color:var(--text-secondary)}.dv-scan-page{position:relative;flex:none}.dv-scan-page img{height:68px;max-width:65px;object-fit:contain;border-radius:6px}.dv-scan-page button{position:absolute;top:0;right:0;background:var(--bg-modal);width:26px;height:26px;min-width:0;min-height:0}.dv-crop-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.dv-crop-controls input{width:100%;padding:0;min-height:28px}.dv-crop-controls label{font-size:12px}#dv-scan-edit summary{cursor:pointer;padding:8px;color:var(--accent-purple)}
+
+/* Consistent 12-hour time entry across desktop and mobile browsers. */
+input[type=time][hidden],.dv-clock-clear[hidden]{display:none!important}
+.dv-clock-trigger{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-height:46px;color:var(--text-primary);text-align:left;cursor:pointer;font:inherit;white-space:nowrap;padding:10px 12px}
+.dv-clock-trigger svg{color:var(--accent-purple);flex:none}
+.dv-clock-dialog{position:fixed;inset:0;margin:auto;width:min(350px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:20px;border:var(--glass-border);border-radius:22px;background:var(--bg-modal);color:var(--text-primary);box-shadow:0 14px 50px #0003}
+.dv-clock-dialog::backdrop{background:#0007}
+.dv-clock-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.dv-clock-header h3{font-size:19px;margin:0}
+.dv-clock-close{font-size:25px;background:var(--glass-overlay)}
+.dv-clock-digits{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:9px;align-items:end}
+.dv-clock-digits label{font-size:12px;color:var(--text-secondary)}
+.dv-clock-digits>span{font-size:30px;align-self:end;padding-bottom:13px}
+.dv-clock-digits input{width:100%;height:64px;margin:5px 0 0;padding:5px;text-align:center;font-family:var(--font-heading);font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.dv-clock-digits input::-webkit-inner-spin-button,.dv-clock-digits input::-webkit-outer-spin-button{appearance:none;margin:0}
+.dv-clock-period{display:flex;gap:4px;background:var(--glass-overlay);border-radius:12px;padding:4px;margin:16px 0}
+.dv-clock-period button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--text-secondary);font-weight:600}
+.dv-clock-period button[aria-pressed=true]{background:var(--accent-action);color:white}
+.dv-clock-actions{display:flex;gap:10px;justify-content:flex-end}
+.dv-clock-actions button{min-height:45px;flex:1}
