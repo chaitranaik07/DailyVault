@@ -193,3 +193,25 @@ input[type=time][hidden],.dv-clock-clear[hidden]{display:none!important}
 .dv-clock-period button[aria-pressed=true]{background:var(--accent-action);color:white}
 .dv-clock-actions{display:flex;gap:10px;justify-content:flex-end}
 .dv-clock-actions button{min-height:45px;flex:1}
+
+/* Android-style radial clock: hour, minute, AM/PM and exact-minute selection. */
+.dv-clock-dialog{width:min(340px,calc(100vw - 24px));padding:18px 20px}
+.dv-clock-dialog [hidden]{display:none!important}
+.dv-clock-display{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--glass-overlay);border-radius:15px;padding:10px 12px;margin-bottom:15px}
+.dv-clock-display-digits{display:flex;align-items:center;gap:3px;font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+.dv-clock-display-digits button{border:0;background:none;color:var(--text-secondary);font:inherit;font-weight:600;min-width:50px;min-height:56px;border-radius:9px;padding:2px;cursor:pointer}
+.dv-clock-display-digits button[aria-pressed=true]{color:var(--accent-purple)}
+.dv-clock-display .dv-clock-period{flex:none;flex-direction:column;padding:0;margin:0;background:transparent;gap:3px}
+.dv-clock-display .dv-clock-period button{min-height:32px;min-width:47px;border-radius:8px;padding:5px 8px}
+.dv-clock-face{width:min(250px,100%);aspect-ratio:1;position:relative;isolation:isolate;margin:0 auto 20px;border-radius:50%;background:var(--input-bg);touch-action:manipulation;cursor:pointer}
+.dv-clock-ticks{position:absolute;inset:0}
+.dv-clock-tick{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent;color:var(--text-primary);width:36px;height:36px;font-size:15px;font-weight:600;display:grid;place-items:center;cursor:pointer}
+.dv-clock-tick.selected{color:white}
+.dv-clock-hand{position:absolute;top:11%;left:calc(50% - 1px);width:2px;height:39%;transform-origin:50% 100%;background:var(--accent-action);pointer-events:none}
+.dv-clock-hand::before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:var(--accent-action)}
+.dv-clock-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:7px;height:7px;border-radius:50%;background:var(--accent-action);pointer-events:none}
+.dv-clock-actions .dv-clock-keyboard{flex:0 0 42px;background:var(--glass-overlay);font-size:22px}
+.dv-clock-digits{margin-bottom:18px}
+@media(max-height:500px){.dv-clock-face{width:190px;margin-bottom:10px}.dv-clock-dialog{padding:12px}.dv-clock-display{margin-bottom:8px}.dv-clock-header{margin-bottom:8px}.dv-clock-tick{width:30px;height:30px;font-size:13px}.dv-clock-hand::before{width:30px;height:30px}}
+
+.dv-routine-toolbar{justify-content:flex-end}

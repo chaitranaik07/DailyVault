@@ -190,6 +190,7 @@ window.App = {
     },
     handleSystemBack(){return this.back();},
     navigate(view, param = null, isBack = false) {
+        if (view === 'activity-history') view = 'hobbies';
         if(window.DVAppLock?.locked)return;
         this.closeSidebar();this.closeNotifications();
         const allowed=['dashboard','shopping','notes','tasks','links','documents','memory','trash','about','circle','settings','profile','privacy','hobbies','expenses','activity-history'];

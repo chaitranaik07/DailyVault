@@ -442,7 +442,7 @@ window.TasksVault = {
 
     _renderTimePicker(currentVal) {
         const value=/^([01]\d|2[0-3]):[0-5]\d$/.test(currentVal)?currentVal:'';
-        return `<div class="dv-time-field"><label for="task-time">Reminder time (9 AM if blank)</label><input type="time" step="60" id="task-time" class="glass-input" value="${value}"></div>`;
+        return `<div class="dv-time-field"><label for="task-time">Reminder time</label><input type="time" step="60" id="task-time" class="glass-input" required value="${value}"></div>`;
     },
     async pickTime(){
         const input=document.getElementById('task-time');
@@ -454,6 +454,7 @@ window.TasksVault = {
     handleSubmit(e) {
         e.preventDefault();
         const dateVal = document.getElementById('task-date').value;
+        if (!dateVal) { UI.showToast('Choose a reminder date'); return; }
         if (dateVal) {
             const year = parseInt(dateVal.split('-')[0], 10);
             if (isNaN(year) || year < 1900 || year > 2100) {
@@ -467,7 +468,7 @@ window.TasksVault = {
         const timeEl = document.getElementById('task-time');
         if (timeEl && timeEl.value) {
             finalTime = timeEl.value;
-        }
+        } else { DVTimePicker.open(timeEl); return; }
 
         const titleEl = document.getElementById('task-title');
         const subTypeEl = document.getElementById('task-subtype');
@@ -634,6 +635,7 @@ window.TasksVault = {
     handleEditSubmit(e, id, catId) {
         e.preventDefault();
         const dateVal = document.getElementById('task-date').value;
+        if (!dateVal) { UI.showToast('Choose a reminder date'); return; }
         if (dateVal) {
             const year = parseInt(dateVal.split('-')[0], 10);
             if (isNaN(year) || year < 1900 || year > 2100) {
@@ -646,7 +648,7 @@ window.TasksVault = {
         const timeEl = document.getElementById('task-time');
         if (timeEl && timeEl.value) {
             finalTime = timeEl.value;
-        }
+        } else { DVTimePicker.open(timeEl); return; }
 
         const titleEl = document.getElementById('task-title');
         const subTypeEl = document.getElementById('task-subtype');

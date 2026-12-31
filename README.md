@@ -7,10 +7,10 @@ DailyVault is a personal organizer for notes, reminders, shopping, saved links, 
 This branch includes the static web application: HTML, CSS, JavaScript, local Firebase SDK files and images. No Android source, signing keys or server credentials are included.
 
 - Notes, reminders, shopping and links support optional Firebase account synchronization.
-- Documents, Secure Memory, routines, expenses and walking history stay on the device/browser by default. Encrypted backups support transfer.
+- Documents, Secure Memory, routines, expenses and any imported walking records stay on the device/browser by default. Encrypted backups support transfer.
 - The web document scanner accepts camera or image input and creates multi-page PDFs locally.
 - Browser reminders can appear while DailyVault is open; delivery from a closed tab is not guaranteed.
-- Secret or master PINs are required for revealing secrets in the web app. Web PIN recovery is not implemented; Android biometrics and step sensors are available only in the Android app.
+- Secret or master PINs are required for revealing secrets in the web app. Web PIN recovery is not implemented; Android biometrics and step sensors are available only in the Android app. The web routine planner does not display pedometer controls.
 
 ## Run locally
 
